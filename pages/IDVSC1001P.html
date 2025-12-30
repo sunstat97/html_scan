@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>신분증 스캔 이미지 출력</title>
+    <link rel="stylesheet" href="../css/idcheck.css" />
+  </head>
+  <body class="print-bg">
+    <div class="print-page">
+      <header style="text-align: center; margin: 20px 0 15px 0">
+        <h1 style="font-size: 20px; margin: 0">
+          모바일 신분증 앱 실행 후 아래 QR코드를 촬영해주세요.
+        </h1>
+      </header>
+
+      <div class="print-img-qr">
+        <div class="img-qr">
+          <img src="../images/idcheck/smp_qrcode.png" alt="QR코드 이미지" />
+        </div>
+      </div>
+      <div class="button-group no-print">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          onclick="window.close()"
+        >
+          닫기
+        </button>
+      </div>
+    </div>
+  </body>
+</html>

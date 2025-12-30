@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1024, initial-scale=1.0" />
+    <title>저장 - 신분증 진위확인</title>
+    <link rel="stylesheet" href="../css/idcheck.css" />
+  </head>
+  <body>
+    <div id="popup">
+      <div class="idcheck-body">
+        <!-- 탭 버튼// -->
+        <nav class="idcheck-menu">
+          <ul class="menu-list">
+            <li class="menu-item">
+              <a href="IDVSC0101V.html"
+                ><span class="menu-icon"></span>초기화</a
+              >
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC0201V.html"><span class="menu-icon"></span>스캔</a>
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC0301V.html"
+                ><span class="menu-icon"></span>사진위치조정</a
+              >
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC0401V.html"
+                ><span class="menu-icon"></span>진위확인</a
+              >
+            </li>
+            <li class="menu-item active">
+              <a href="IDVSC0501V.html"><span class="menu-icon"></span>저장</a>
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC0601V.html"><span class="menu-icon"></span>인쇄</a>
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC0701V.html"
+                ><span class="menu-icon"></span>주민번호 <br />입력조회</a
+              >
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC0801V.html"><span class="menu-icon"></span>조회</a>
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC0901V.html"
+                ><span class="menu-icon"></span>여권확인</a
+              >
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC1001V.html"
+                ><span class="menu-icon"></span>모바일 신분증<br />(QR생성)</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <!-- //탭 버튼 -->
+        <section class="idcheck-content">
+          <h2 class="sr-only">저장</h2>
+          <div class="idcheck-box">
+            <div id="image-area-container">
+              <div class="box-400 img">
+                <div class="dim-box">
+                  <img
+                    src="../images/idcheck/smp_idcard_front.png"
+                    width="369"
+                    height="239"
+                    alt="주민등록증 앞면"
+                  />
+                  <div class="image-ssn-dim">
+                    <!-- 주민등록번호뒷자리 딤처리 -->
+                  </div>
+                </div>
+              </div>
+              <div class="box-400 img">
+                <!-- 이미지가 아니라 텍스트가 뿌려질 경우 class="box-400 img" 대신 class="box-400 desc" 사용 -->
+                <div class="dim-box">
+                  <img
+                    src="../images/idcheck/smp_idcard_back.png"
+                    width="369"
+                    height="239"
+                    alt="주민등록증 뒷면"
+                  />
+                  <div class="image-dim"><!-- 지문 딤처리 --></div>
+                </div>
+              </div>
+            </div>
+            <div class="box-476">
+              <!-- 주민등록증 사진 -->
+              <div class="idcheck-picture">
+                <img
+                  src="../images/idcheck/smp_idcard_s.png"
+                  alt="주민등록증 사진"
+                />
+              </div>
+              <!-- form-container// -->
+              <div class="form-container">
+                <div class="form-row">
+                  <label>업무 구분</label>
+                  <div class="radio-group">
+                    <input
+                      type="radio"
+                      id="work1"
+                      name="work"
+                      value="work1"
+                      checked
+                    />
+                    <label for="work1">일반 업무</label>
+
+                    <input type="radio" id="work2" name="work" value="work2" />
+                    <label for="work2">PPR 업무</label>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <label for="type">신분증 종류</label>
+                  <select id="type">
+                    <option value="">주민등록증</option>
+                    <option value="">운전면허증</option>
+                    <option value="">
+                      외국인등록증(영주증, 국내거소신고증)
+                    </option>
+                    <option value="">외국국적동포국내거소증</option>
+                    <option value="">재외국민국내거소신고증</option>
+                    <option value="">국가보훈등록증</option>
+                    <option value="">장애인등록증</option>
+                    <option value="">모바일주민등록증</option>
+                    <option value="">모바일운전면허증</option>
+                    <option value="">
+                      모바일외국인등록증(영주증, 외국국적동포 국내거소신고증)
+                    </option>
+                    <option value="">모바일국가보훈등록증</option>
+                    <option value="">기타</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <label for="name">고객명</label>
+                  <input type="text" id="name" value="홍길순" />
+                </div>
+
+                <div class="form-row">
+                  <label for="ssn">주민등록번호</label>
+                  <input
+                    type="text"
+                    id="ssn"
+                    maxlength="6"
+                    value="820701"
+                    style="width: 157px"
+                  />
+                  <span class="form-dash">-</span>
+                  <input
+                    type="text"
+                    id="ssn2"
+                    maxlength="7"
+                    value="2345678"
+                    style="width: 157px"
+                  />
+                </div>
+
+                <div class="form-row">
+                  <label for="outyear">발급일자</label>
+                  <input
+                    type="text"
+                    id="outyear"
+                    maxlength="4"
+                    style="width: 122px"
+                  />
+                  <span class="form-dot">.</span>
+                  <input
+                    type="text"
+                    id="outmm"
+                    maxlength="2"
+                    style="width: 84px"
+                  />
+                  <span class="form-dot">.</span>
+                  <input
+                    type="text"
+                    id="outdd"
+                    maxlength="2"
+                    style="width: 84px"
+                  />
+                </div>
+
+                <!-- 운전면허증일 경우 노출 -->
+                <div class="form-row">
+                  <label for="dlno">운전면허번호</label>
+                  <input
+                    type="text"
+                    id="dlno"
+                    maxlength="3"
+                    style="width: 75px"
+                  />
+                  <span class="form-dot">.</span>
+                  <input
+                    type="text"
+                    id="dlno2"
+                    maxlength="8"
+                    style="width: 140px"
+                  />
+                  <span class="form-dot">.</span>
+                  <input
+                    type="text"
+                    id="dlno2"
+                    maxlength="2"
+                    style="width: 75px"
+                  />
+                </div>
+
+                <!-- 보훈번호일 경우 노출 -->
+                <!--
+                <div class="form-row">
+                  <label for="VARegNo">보훈번호</label>
+                  <input
+                    type="text"
+                    id="VARegNo"
+                    maxlength="2"
+                    style="width: 75px"
+                  />
+                  <span class="form-dot">.</span>
+                  <input
+                    type="text"
+                    id="VARegNo2"
+                    maxlength="8"
+                    style="width: 140px"
+                  />
+                </div>
+                -->
+              </div>
+              <!-- //form-container -->
+            </div>
+          </div>
+        </section>
+        <div class="idcheck-userinfo">홍길동 | 123456</div>
+        <!-- 레이어 팝업// -->
+        <div id="myModal" class="modal-overlay">
+          <div class="modal-content">
+            <div class="modal-header">
+              <button class="close-button">
+                <span class="sr-only">레이어 팝업 닫기</span>
+              </button>
+              <h3>SCBK 저장 준비</h3>
+            </div>
+            <div class="modal-desc">
+              <div class="modal-section">
+                <div class="box-400 img">
+                  <div class="dim-box">
+                    <img
+                      src="../images/idcheck/smp_idcard_front.png"
+                      width="369"
+                      height="239"
+                      alt="주민등록증 앞면"
+                    />
+                    <div class="image-ssn-dim" id="dim-ssn">
+                      <!-- 주민등록번호뒷자리 딤처리 -->
+                      <div class="resize-handle bottom-right"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="box-400 img">
+                  <div class="dim-box">
+                    <img
+                      src="../images/idcheck/smp_idcard_back.png"
+                      width="369"
+                      height="239"
+                      alt="주민등록증 뒷면"
+                    />
+                    <div class="image-dim" id="dim-fingerprint">
+                      <!-- 지문 딤처리 -->
+                      <div class="resize-handle bottom-right"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="modal-section flex-wrap-column">
+                <div class="parts-choice">
+                  <label for="parts_choice"
+                    >업무 구분으로 주민등록번호 뒷부분의 마킹 여부를
+                    선택합니다.</label
+                  >
+                  <select id="parts_choice">
+                    <option value="" disabled selected hidden>
+                      업무구분을 선택하시기 바랍니다.
+                    </option>
+                    <optgroup label="지문/주민등록번호 뒷자리 마킹">
+                      <option value="">마스킹 처리 업무</option>
+                    </optgroup>
+                    <optgroup label="지문만 마스킹">
+                      <option value="">예금 신규</option>
+                      <option value="">펀드/신탁 신규</option>
+                      <option value="">대출 신탁</option>
+                      <option value="">신용카드 신규</option>
+                      <option value="">체크카드 신규</option>
+                      <option value="">성명/대표자 변경</option>
+                      <option value="">주민등록번호 변경</option>
+                      <option value="">CDD 이행</option>
+                      <option value="">기타(마스킹 미처리 업무)</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="parts-desc">
+                  마스킹 처리 업무 선택 시 주민번호 뒷자리가 표시되지 않습니다.
+                </div>
+              </div>
+
+              <div class="modal-section flex-wrap-column">
+                <h4>부가정보</h4>
+                <form role="search">
+                  <fieldset class="add-info-sch">
+                    <legend class="sr-only">부가정보 검색</legend>
+                    <!-- form-container// -->
+                    <div class="form-container">
+                      <div class="form-row">
+                        <label for="etcwhy">예외취급사유</label>
+                        <select id="etcwhy" style="width: 50%">
+                          <option value="">예외취급사유를 선택하세요</option>
+                          <option value="">기존 거래처</option>
+                          <option value="">우수 신규 거래처</option>
+                          <option value="">2차 신분증 징구</option>
+                          <option value="">추가 증빙서류 징구</option>
+                          <option value="">기타</option>
+                        </select>
+                        <input type="text" id="etc" value="" />
+                      </div>
+
+                      <div class="form-row">
+                        <label>신청자 구분</label>
+                        <div class="radio-group">
+                          <input
+                            type="radio"
+                            id="gubun1"
+                            name="gubun"
+                            value="gubun1"
+                            checked
+                          />
+                          <label for="gubun1">개인 - 본인</label>
+
+                          <input
+                            type="radio"
+                            id="gubun2"
+                            name="gubun"
+                            value="gubun2"
+                          />
+                          <label for="gubun2">개인 - 대리인</label>
+
+                          <input
+                            type="radio"
+                            id="gubun3"
+                            name="gubun"
+                            value="gubun3"
+                          />
+                          <label for="gubun3">법인 - 대표자</label>
+
+                          <input
+                            type="radio"
+                            id="gubun4"
+                            name="gubun"
+                            value="gubun4"
+                          />
+                          <label for="gubun4">법인 - 대리인</label>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- //form-container -->
+                  </fieldset>
+                </form>
+              </div>
+
+              <!-- 버튼// -->
+              <div class="button-group">
+                <button type="submit" class="btn btn-primary" id="saveButton">
+                  저장
+                </button>
+                <button type="button" class="btn btn-secondary">닫기</button>
+              </div>
+              <!-- //버튼 -->
+            </div>
+          </div>
+        </div>
+        <!-- //레이어 팝업 -->
+        <!-- 컨펌창(알럿창)// -->
+        <div class="dim-confirm"></div>
+        <div class="confirm-modal">
+          <div class="modal-body">
+            <p class="modal-description">업무 구분을 선택하시기 바랍니다.</p>
+
+            <div class="modal-actions">
+              <button class="btn btn-primary btn-sm" onclick="hideModal(this);">
+                확인
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- //컨펌창(알럿창) -->
+      </div>
+    </div>
+
+    <script>
+      // ====================================================================
+      // 1. 기본 HTML 요소 선택 (팝업 및 제어 요소)
+      // ====================================================================
+      const modal = document.getElementById("myModal"); // 1차 팝업 (SCBK 저장 준비)
+      const saveButton = document.getElementById("saveButton"); // 1차 팝업 내 저장 버튼
+      const closeBtn1 = document.querySelector("#myModal .close-button"); // 1차 팝업 닫기 버튼 (X)
+      const closeBtn2 = document.querySelector("#myModal .btn-secondary"); // 1차 팝업 닫기 버튼 (닫기)
+
+      // 2차 단순 알림/경고 팝업 요소 (HTML의 .confirm-modal에 맞춤)
+      const confirmDim = document.querySelector(".dim-confirm");
+      const confirmModal = document.querySelector(".confirm-modal");
+      const confirmMessage = document.querySelector(
+        ".confirm-modal .modal-description"
+      );
+      const confirmOkButton = document.querySelector(
+        ".confirm-modal .btn-primary"
+      );
+
+      // 마스킹/드래그 요소
+      const dimSsn = document.getElementById("dim-ssn");
+      const dimFingerprint = document.getElementById("dim-fingerprint");
+      const partsChoice = document.getElementById("parts_choice"); // 마스킹 업무 선택 드롭다운
+
+      // ====================================================================
+      // 2. 팝업 제어 함수
+      // ====================================================================
+
+      // 1차 팝업 (SCBK 저장 준비) 닫기
+      const closeFirstModal = () => {
+        if (modal) modal.style.display = "none";
+      };
+
+      // 2차 단순 알림/경고 팝업 표시 (메시지를 인수로 받아 범용적으로 사용)
+      const showConfirmAlert = (message) => {
+        if (confirmMessage) confirmMessage.textContent = message; // 메시지 변경
+        if (confirmDim) confirmDim.style.display = "block";
+        if (confirmModal) confirmModal.style.display = "block";
+      };
+
+      // 2차 단순 알림/경고 팝업 닫기
+      const hideConfirmAlert = () => {
+        if (confirmDim) confirmDim.style.display = "none";
+        if (confirmModal) confirmModal.style.display = "none";
+      };
+
+      // HTML의 onclick 속성 대신 JS 함수를 사용하여 2차 팝업을 닫도록 연결
+      window.hideModal = (button) => {
+        hideConfirmAlert();
+      };
+
+      // ====================================================================
+      // 3. 이벤트 리스너
+      // ====================================================================
+
+      document.addEventListener("DOMContentLoaded", function () {
+        // 페이지 로드 시 1차 팝업을 표시
+        if (modal) {
+          modal.style.display = "flex";
+        }
+
+        // 딤 요소에 드래그/리사이즈 기능 적용 함수 호출
+        applyDragAndResize(dimSsn);
+        applyDragAndResize(dimFingerprint);
+      });
+
+      // 1차 팝업 닫기 버튼 이벤트
+      closeBtn1?.addEventListener("click", closeFirstModal);
+      closeBtn2?.addEventListener("click", closeFirstModal);
+
+      // 1차 팝업 딤 영역 클릭 시 팝업 닫기
+      modal?.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closeFirstModal();
+        }
+      });
+
+      // 2차 단순 알림 팝업 '확인' 버튼 클릭 시 팝업 닫기
+      confirmOkButton?.addEventListener("click", hideConfirmAlert);
+
+      // 2차 단순 알림 팝업 딤 영역 클릭 시 팝업 닫기
+      confirmDim?.addEventListener("click", hideConfirmAlert);
+
+      // 저장 버튼 클릭
+      if (saveButton) {
+        saveButton.addEventListener("click", function () {
+          // 1. 업무 구분 유효성 검사 (마스킹 처리 선택 확인)
+          const workSelection = document.querySelector(
+            'input[name="work"]:checked'
+          );
+
+          // 업무 구분 라디오 버튼이 선택되지 않았거나, 마스킹 설정 드롭다운이 기본값인 경우
+          // 참고: <option value="" disabled selected hidden> 이 기본값 역할을 합니다.
+          if (!workSelection || partsChoice.value === "") {
+            showConfirmAlert("업무 구분을 선택하시기 바랍니다.");
+            return; // 다음 로직 실행을 중단
+          }
+
+          // 2. 유효성 검사를 통과한 경우 (저장 진행)
+
+          // 1차 팝업 닫기
+          closeFirstModal();
+
+          // (이곳에 실제 저장 및 서버 통신 로직을 구현합니다.)
+
+          // 3. 현재는 스캐너 오류 팝업을 표시하도록 설정 (기존 요청 사항)
+          showConfirmAlert(
+            "PC에 설정되어 있는 스캐너 전원이 꺼져 있거나 PC와 연결이 되어 있지 않습니다."
+          );
+        });
+      }
+
+      // ====================================================================
+      // 4. 딤 영역 드래그 및 리사이즈 로직 (기존 로직 유지)
+      // ====================================================================
+
+      function getCoords(e) {
+        if (e.touches && e.touches.length) {
+          return {
+            x: e.touches[0].clientX,
+            y: e.touches[0].clientY,
+          };
+        } else {
+          return {
+            x: e.clientX,
+            y: e.clientY,
+          };
+        }
+      }
+
+      function applyDragAndResize(element) {
+        if (!element) return;
+
+        let isDragging = false;
+        let isResizing = false;
+        let startX, startY, initialX, initialY, initialW, initialH;
+
+        const handle = element.querySelector(".resize-handle");
+        const parent = element.parentElement;
+
+        const startHandler = (e) => {
+          if (e.type === "mousedown" && e.button !== 0) return;
+
+          const coords = getCoords(e);
+          startX = coords.x;
+          startY = coords.y;
+
+          initialX = element.offsetLeft;
+          initialY = element.offsetTop;
+          initialW = element.offsetWidth;
+          initialH = element.offsetHeight;
+
+          document.body.style.userSelect = "none";
+        };
+
+        if (handle) {
+          const handleStart = (e) => {
+            e.stopPropagation();
+            isResizing = true;
+            startHandler(e);
+          };
+          handle.addEventListener("mousedown", handleStart);
+          handle.addEventListener("touchstart", handleStart, { passive: true });
+        }
+
+        const elementStart = (e) => {
+          if (e.target === handle) return;
+          isDragging = true;
+          startHandler(e);
+        };
+        element.addEventListener("mousedown", elementStart);
+        element.addEventListener("touchstart", elementStart, { passive: true });
+
+        const moveHandler = (e) => {
+          if (!isDragging && !isResizing) return;
+
+          e.preventDefault();
+
+          const coords = getCoords(e);
+          const parentW = parent.clientWidth;
+          const parentH = parent.clientHeight;
+
+          if (isDragging) {
+            let newLeft = initialX + (coords.x - startX);
+            let newTop = initialY + (coords.y - startY);
+
+            newLeft = Math.max(
+              0,
+              Math.min(newLeft, parentW - element.offsetWidth)
+            );
+            newTop = Math.max(
+              0,
+              Math.min(newTop, parentH - element.offsetHeight)
+            );
+
+            element.style.left = newLeft + "px";
+            element.style.top = newTop + "px";
+          } else if (isResizing) {
+            let newWidth = initialW + (coords.x - startX);
+            let newHeight = initialH + (coords.y - startY);
+
+            newWidth = Math.max(
+              20,
+              Math.min(newWidth, parentW - element.offsetLeft)
+            );
+            newHeight = Math.max(
+              20,
+              Math.min(newHeight, parentH - element.offsetTop)
+            );
+
+            element.style.width = newWidth + "px";
+            element.style.height = newHeight + "px";
+          }
+        };
+
+        document.addEventListener("mousemove", moveHandler);
+        document.addEventListener("touchmove", moveHandler, { passive: false });
+
+        const endHandler = () => {
+          isDragging = false;
+          isResizing = false;
+          document.body.style.userSelect = "";
+        };
+
+        document.addEventListener("mouseup", endHandler);
+        document.addEventListener("touchend", endHandler);
+        document.addEventListener("touchcancel", endHandler);
+      }
+    </script>
+  </body>
+</html>

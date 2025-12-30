@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1024, initial-scale=1.0" />
+    <title>인쇄 - 신분증 진위확인</title>
+    <link rel="stylesheet" href="../css/idcheck.css" />
+  </head>
+  <body>
+    <div id="popup">
+      <div class="idcheck-body">
+        <!-- 탭 버튼// -->
+        <nav class="idcheck-menu">
+          <ul class="menu-list">
+            <li class="menu-item">
+              <a href="IDVSC0101V.html"
+                ><span class="menu-icon"></span>초기화</a
+              >
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC0201V.html"><span class="menu-icon"></span>스캔</a>
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC0301V.html"
+                ><span class="menu-icon"></span>사진위치조정</a
+              >
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC0401V.html"
+                ><span class="menu-icon"></span>진위확인</a
+              >
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC0501V.html"><span class="menu-icon"></span>저장</a>
+            </li>
+            <li class="menu-item active">
+              <a href="IDVSC0601V.html"><span class="menu-icon"></span>인쇄</a>
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC0701V.html"
+                ><span class="menu-icon"></span>주민번호 <br />입력조회</a
+              >
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC0801V.html"><span class="menu-icon"></span>조회</a>
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC0901V.html"
+                ><span class="menu-icon"></span>여권확인</a
+              >
+            </li>
+            <li class="menu-item">
+              <a href="IDVSC1001V.html"
+                ><span class="menu-icon"></span>모바일 신분증<br />(QR생성)</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <!-- //탭 버튼 -->
+        <section class="idcheck-content">
+          <h2 class="sr-only">인쇄</h2>
+          <div class="idcheck-box">
+            <div id="image-area-container">
+              <div class="box-400 img">
+                <img
+                  src="../images/idcheck/smp_idcard_front.png"
+                  alt="주민등록증 앞면"
+                />
+              </div>
+              <div class="box-400 img">
+                <!-- 이미지가 아니라 텍스트가 뿌려질 경우 class="box-400 img" 대신 class="box-400 desc" 사용 -->
+                <img
+                  src="../images/idcheck/smp_idcard_back.png"
+                  alt="주민등록증 뒷면"
+                />
+              </div>
+            </div>
+            <div class="box-476">
+              <!-- 주민등록증 사진 -->
+              <div class="idcheck-picture">
+                <img
+                  src="../images/idcheck/smp_idcard_s.png"
+                  alt="주민등록증 사진"
+                />
+              </div>
+              <!-- form-container// -->
+              <div class="form-container">
+                <div class="form-row">
+                  <label>업무 구분</label>
+                  <div class="radio-group">
+                    <input
+                      type="radio"
+                      id="work1"
+                      name="work"
+                      value="work1"
+                      checked
+                    />
+                    <label for="work1">일반 업무</label>
+
+                    <input type="radio" id="work2" name="work" value="work2" />
+                    <label for="work2">PPR 업무</label>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <label for="type">신분증 종류</label>
+                  <select id="type">
+                    <option value="">주민등록증</option>
+                    <option value="">운전면허증</option>
+                    <option value="">
+                      외국인등록증(영주증, 국내거소신고증)
+                    </option>
+                    <option value="">외국국적동포국내거소증</option>
+                    <option value="">재외국민국내거소신고증</option>
+                    <option value="">국가보훈등록증</option>
+                    <option value="">장애인등록증</option>
+                    <option value="">모바일주민등록증</option>
+                    <option value="">모바일운전면허증</option>
+                    <option value="">
+                      모바일외국인등록증(영주증, 외국국적동포 국내거소신고증)
+                    </option>
+                    <option value="">모바일국가보훈등록증</option>
+                    <option value="">기타</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <label for="name">고객명</label>
+                  <input type="text" id="name" value="홍길순" />
+                </div>
+
+                <div class="form-row">
+                  <label for="ssn">주민등록번호</label>
+                  <input
+                    type="text"
+                    id="ssn"
+                    maxlength="6"
+                    value="820701"
+                    style="width: 157px"
+                  />
+                  <span class="form-dash">-</span>
+                  <input
+                    type="text"
+                    id="ssn2"
+                    maxlength="7"
+                    value="2345678"
+                    style="width: 157px"
+                  />
+                </div>
+
+                <div class="form-row">
+                  <label for="outyear">발급일자</label>
+                  <input
+                    type="text"
+                    id="outyear"
+                    maxlength="4"
+                    style="width: 122px"
+                  />
+                  <span class="form-dot">.</span>
+                  <input
+                    type="text"
+                    id="outmm"
+                    maxlength="2"
+                    style="width: 84px"
+                  />
+                  <span class="form-dot">.</span>
+                  <input
+                    type="text"
+                    id="outdd"
+                    maxlength="2"
+                    style="width: 84px"
+                  />
+                </div>
+
+                <!-- 운전면허증일 경우 노출 -->
+                <div class="form-row">
+                  <label for="dlno">운전면허번호</label>
+                  <input
+                    type="text"
+                    id="dlno"
+                    maxlength="3"
+                    style="width: 75px"
+                  />
+                  <span class="form-dot">.</span>
+                  <input
+                    type="text"
+                    id="dlno2"
+                    maxlength="8"
+                    style="width: 140px"
+                  />
+                  <span class="form-dot">.</span>
+                  <input
+                    type="text"
+                    id="dlno2"
+                    maxlength="2"
+                    style="width: 75px"
+                  />
+                </div>
+
+                <!-- 보훈번호일 경우 노출 -->
+                <!--
+                <div class="form-row">
+                  <label for="VARegNo">보훈번호</label>
+                  <input
+                    type="text"
+                    id="VARegNo"
+                    maxlength="2"
+                    style="width: 75px"
+                  />
+                  <span class="form-dot">.</span>
+                  <input
+                    type="text"
+                    id="VARegNo2"
+                    maxlength="8"
+                    style="width: 140px"
+                  />
+                </div>
+                -->
+              </div>
+              <!-- //form-container -->
+            </div>
+          </div>
+        </section>
+        <div class="idcheck-userinfo">홍길동 | 123456</div>
+
+        <!-- 저장 중 레이어 팝업// -->
+        <div id="loadingModal" class="modal-overlay" style="display: none">
+          <div class="modal-content loading-modal">
+            <div class="loading-wrap">
+              <div class="spinner"></div>
+              <div class="loading-logo"></div>
+            </div>
+            <div class="loading-text">
+              이미지 저장 중 입니다.<br />잠시만 기다려 주세요.
+            </div>
+          </div>
+        </div>
+        <!-- //저장 중 레이어 팝업 -->
+
+        <!-- 저장 레이어 팝업// -->
+        <div id="mySecondModal" class="modal-overlay" style="display: none">
+          <div class="modal-content small-modal">
+            <div class="modal-header">
+              <button class="close-button" id="closeSecondModal">
+                <span class="sr-only">레이어 팝업 닫기</span>
+              </button>
+              <h3>이미지 저장 성공</h3>
+            </div>
+            <div class="modal-desc">
+              <h4>저장이 완료되었습니다.</h4>
+              <div class="view-table-wrap">
+                <table>
+                  <colgroup>
+                    <col style="width: 10%" />
+                    <col style="width: 30%" />
+                    <col style="width: 60%" />
+                  </colgroup>
+                  <tbody>
+                    <tr>
+                      <th scope="row">1</th>
+                      <td class="td-bg">고객명</td>
+                      <td>정유진</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">2</th>
+                      <td class="td-bg">생년월일</td>
+                      <td>123456</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">3</th>
+                      <td class="td-bg">신분증 종류</td>
+                      <td>모바일운전면허증</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">4</th>
+                      <td class="td-bg">업무 구분</td>
+                      <td>예금 신규</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">5</th>
+                      <td class="td-bg">신청자 구분</td>
+                      <td>개인-본인</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">6</th>
+                      <td class="td-bg">사본생성번호</td>
+                      <td>221005-0143004</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">7</th>
+                      <td class="td-bg">진위확인결과</td>
+                      <td>미확인</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">8</th>
+                      <td class="td-bg">조작자 행번</td>
+                      <td>951451</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">9</th>
+                      <td class="td-bg">저장일자</td>
+                      <td>YYYY.MM.DD</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">10</th>
+                      <td class="td-bg">처리영업점</td>
+                      <td>766</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="button-group" style="text-align: center">
+                <button type="button" class="btn btn-primary" id="printButton">
+                  인쇄
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  id="closeButton2"
+                >
+                  닫기
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- //저장 레이어 팝업 -->
+      </div>
+    </div>
+
+    <script>
+      // --------------------------------------------------------------------
+      // 1. 요소 선택
+      // --------------------------------------------------------------------
+      // 팝업 요소들
+      const loadingModal = document.getElementById("loadingModal"); // 저장 중 팝업
+      const successModal = document.getElementById("mySecondModal"); // 이미지 저장 성공 팝업
+
+      // 성공 팝업 닫기 버튼들
+      const closeSecondModalBtn = document.getElementById("closeSecondModal");
+      const finalCloseButton = document.getElementById("closeButton2");
+
+      // 인쇄 버튼
+      const printButton = document.getElementById("printButton");
+
+      // 폼 요소 (업무 구분 유효성 검사 목적)
+      const partsChoice = document.getElementById("parts_choice"); // 현재 HTML에 없음. 유효성 검사 시 제외
+
+      // --------------------------------------------------------------------
+      // 2. 팝업 제어 함수
+      // --------------------------------------------------------------------
+
+      const showLoadingModal = () => {
+        if (loadingModal) loadingModal.style.display = "flex";
+      };
+
+      const hideLoadingModal = () => {
+        if (loadingModal) loadingModal.style.display = "none";
+      };
+
+      const showSuccessModal = () => {
+        hideLoadingModal();
+        if (successModal) successModal.style.display = "flex";
+      };
+
+      const hideSuccessModal = () => {
+        if (successModal) successModal.style.display = "none";
+      };
+
+      const showConfirmAlert = (message) => {
+        alert(message);
+      };
+
+      /**
+       * 저장 시뮬레이션 및 팝업 전환 로직
+       */
+      const startSaveProcess = () => {
+        // 1. 저장 중 레이어 팝업 표시
+        showLoadingModal();
+
+        // 2. 2초 후 저장 성공 팝업으로 전환
+        setTimeout(() => {
+          // 이 시점에서 hideLoadingModal()이 실행되어야 로딩 팝업이 사라집니다.
+          hideLoadingModal();
+          showSuccessModal();
+        }, 2000);
+      };
+
+      // --------------------------------------------------------------------
+      // 3. 이벤트 리스너
+      // --------------------------------------------------------------------
+
+      document.addEventListener("DOMContentLoaded", function () {
+        if (successModal) successModal.style.display = "none";
+
+        // 페이지 로드 시 바로 저장 프로세스 시작 (요청에 따름)
+        startSaveProcess();
+      });
+
+      // 성공 팝업 닫기 버튼 이벤트 연결
+      closeSecondModalBtn?.addEventListener("click", hideSuccessModal);
+      finalCloseButton?.addEventListener("click", hideSuccessModal);
+
+      // 성공 팝업 딤 영역 클릭 시 팝업 닫기
+      successModal?.addEventListener("click", function (event) {
+        if (event.target === successModal) {
+          hideSuccessModal();
+        }
+      });
+
+      // 인쇄 버튼 기능
+      if (printButton) {
+        printButton.addEventListener("click", function () {
+          window.open(
+            "IDVSC0501P.html",
+            "printWindow",
+            "width=900,height=700,scrollbars=yes"
+          );
+        });
+      }
+    </script>
+  </body>
+</html>
